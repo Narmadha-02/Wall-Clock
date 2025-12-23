@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Analog Wall Clock</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Ballet:opsz@16..72&family=Beau+Rivage&family=Fascinate+Inline&family=Monsieur+La+Doulaise&family=Mrs+Sheppards&family=Neonderthaw&family=Rye&family=UnifrakturCook:wght@700&family=WindSong:wght@400;500&family=Yellowtail&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css?family=Audiowide|Sofia|Trirong">
+<style>
+  body {
+    margin-top: 70px;
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-size: cover;
+    background-image: url(https://images.rawpixel.com/image_800/cHJpdmF0ZS9sci9pbWFnZXMvd2Vic2l0ZS8yMDI1LTA1L3Jhd3BpeGVsb2ZmaWNlMl9iZWlnZV9jbGVhbl93YWxsX2JhY2tncm91bmRfd2l0aF90aGVfc2hhZG93X29mX182YmQ4OTdjNy0zMWQxLTQ3OGMtYTFmNS03ZDVmMWM5ZGNiYWMtam9iMjAyNl8xLW1hbmI3amd6LmpwZw.jpg);
+    background-repeat: no-repeat;
+    font-family: sans-serif;
+  }
+
+  .clock {
+    position: relative;
+    width: 400px;
+    height: 400px;
+    border: 25px solid rgb(0, 0, 0);
+    border-radius: 50%;
+    background: radial-gradient(circle at center,rgb(255, 65, 65),rgb(0, 0, 0));
+    box-shadow: 0 0 50px rgba(255,255,255,0.1), inset 0 0 20px rgba(0,0,0,0.6);
+  }
+
+  /* Center dot */
+  .center {
+    position: absolute;
+    width: 12px;
+    height: 12px;
+    background: #fff;
+    border-radius: 50%;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 10;
+  }
+
+  /* Hands */
+  .hand {
+    position: absolute;
+    bottom: 50%;
+    left: 50%;
+    transform-origin: bottom center;
+    transform: translateX(-50%) rotate(0deg);
+    border-radius: 6px;
+  }
+
+  .hour {
+    width: 6px;
+    height: 80px;
+    background: #fff;
+    z-index: 3;
+  }
+
+  .minute {
+    width: 4px;
+    height: 110px;
+    background: #00eaff;
+    z-index: 2;
+  }
+
+  .second {
+    width: 2px;
+    height: 130px;
+    background: #000000;
+    z-index: 1;
+  }
+
+  /* Clock numbers */
+  .number {
+    position: absolute;
+    width: 100%;
+    height: 100%;
+    text-align: center;
+    transform: rotate(var(--rotation));
+  }
+
+  .number span {
+    display: block;
+    font-size: 1.7rem;
+    font-family:'Rye',serif;
+    color: rgb(230, 206, 162);
+    transform: rotate(calc(-1 * var(--rotation)));
+  }
+</style>
+</head>
+<body>
+
+<div class="clock">
+  <!-- Clock Numbers -->
+  <div class="number" style="--rotation:30deg"><span>1</span></div>
+  <div class="number" style="--rotation:60deg"><span>2</span></div>
+  <div class="number" style="--rotation:90deg"><span>3</span></div>
+  <div class="number" style="--rotation:120deg"><span>4</span></div>
+  <div class="number" style="--rotation:150deg"><span>5</span></div>
+  <div class="number" style="--rotation:180deg"><span>6</span></div>
+  <div class="number" style="--rotation:210deg"><span>7</span></div>
+  <div class="number" style="--rotation:240deg"><span>8</span></div>
+  <div class="number" style="--rotation:270deg"><span>9</span></div>
+  <div class="number" style="--rotation:300deg"><span>10</span></div>
+  <div class="number" style="--rotation:330deg"><span>11</span></div>
+  <div class="number" style="--rotation:0deg"><span>12</span></div>
+
+  <!-- Clock Hands -->
+  <div class="hand hour" id="hour"></div>
+  <div class="hand minute" id="minute"></div>
+  <div class="hand second" id="second"></div>
+  <div class="center"></div>
+</div>
+
+<script>
+  function updateClock() {
+    const now = new Date();
+    const sec = now.getSeconds();
+    const min = now.getMinutes();
+    const hr = now.getHours();
+
+    const secDeg = sec * 6; // 360 / 60
+    const minDeg = min * 6 + sec * 0.1; // minute + smooth movement
+    const hrDeg = (hr % 12) * 30 + min * 0.5; // 360 / 12 + smooth hour
+
+    document.getElementById('second').style.transform = `translateX(-50%) rotate(${secDeg}deg)`;
+    document.getElementById('minute').style.transform = `translateX(-50%) rotate(${minDeg}deg)`;
+    document.getElementById('hour').style.transform = `translateX(-50%) rotate(${hrDeg}deg)`;
+  }
+
+  setInterval(updateClock, 1000);
+  updateClock();
+</script>
+
+</body>
+</html>
